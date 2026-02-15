@@ -391,8 +391,9 @@ const pcbData = {
         subtitle: 'Key Fob Transmitter & Receiver Unit',
         githubLink: '',
         images: [
-            'Images/Key-Fob.jpg',
-            'Images/Receiver-Unit.jpg'
+            'Images/Key-Fob.png',
+            'Images/Transmitter-PCB-Board.png',
+            'Images/Receiver-PCB-Board.png',
         ],
         description: 'A complete Secure Wireless Access System consisting of a compact Key Fob Transmitter and a companion Receiver Unit. The **Transmitter** operates on a low-voltage (2.0V-3.1V) coin cell with an 8-bit MCU, featuring 3 buttons for Lock, Unlock, and Honk/Aux functions. The **Receiver**, designed for always-on operation, interfaces with the vehicle\'s VCU/BCM to decode secure rolling code signals. This system offers long-range performance, ultra-low standby current (<1µA for Fob), and robust interference rejection.',
         features: [
