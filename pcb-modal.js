@@ -425,6 +425,50 @@ const pcbData = {
             }
         ],
         files: []
+    },
+    'pcb-11': {
+        name: 'USB PD Adapter',
+        subtitle: 'USB Power Delivery Trigger & Monitor',
+        githubLink: '',
+        images: [
+            'Images/USB-to-power-1.png',
+            'Images/USB-to-Power-2.png',
+            'Images/USB-to-Power.png',
+            'Images/USB-to-Power-PCB.png'
+        ],
+        description: 'The USB PD Adapter is a USB Power Delivery trigger and monitoring board that enables you to use almost any USB Type-C PD power supply to run your projects with different selectable voltages and high currents. Important values such as voltage, current, power and energy are displayed on the OLED. The USB PD Adapter is based on the cheap and easy-to-use CH224K multi fast charging protocol power receiving chip, the INA219 voltage and current sensor IC, and an ATtiny microcontroller series.',
+        features: [
+            'USB Power Delivery Trigger & Monitoring',
+            'Selectable Output Voltages',
+            'High Current Support',
+            'OLED Display for Real-time Monitoring',
+            'Visualizes Voltage, Current, Power, Energy',
+            'Compact & Easy to Use',
+            'Wide Microcontroller Support (ATtiny Series)'
+        ],
+        specifications: {
+            'PD Chip': 'CH224K',
+            'Sensor': 'INA219 (Voltage/Current)',
+            'MCU': 'ATtiny Series (204/214/404/..., 1614)',
+            'Display': 'OLED',
+            'Input': 'USB Type-C PD',
+            'Measurements': 'V, I, P, E'
+        },
+        applications: [
+            {
+                title: 'Project Power Supply',
+                description: 'Use ubiquitous USB-C PD chargers to power various voltage projects.'
+            },
+            {
+                title: 'Portable Electronics',
+                description: 'Integrate into portable devices for flexible power management.'
+            },
+            {
+                title: 'Lab Bench Tool',
+                description: 'A handy tool for quick voltage injection and monitoring on the go.'
+            }
+        ],
+        files: []
     }
 };
 
