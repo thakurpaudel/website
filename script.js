@@ -1,4 +1,27 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const hardwareButtons = document.querySelectorAll('[data-hardware-filter]');
+    const hardwareCards = document.querySelectorAll('.hardware-grid > article');
+    hardwareButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.hardwareFilter;
+            hardwareButtons.forEach((item) => {
+                const selected = item === button;
+                item.classList.toggle('active', selected);
+                item.setAttribute('aria-pressed', String(selected));
+            });
+            hardwareCards.forEach((card) => {
+                card.hidden = filter !== 'all' && card.dataset.hardwareCategory !== filter;
+            });
+            const visibleCards = [...hardwareCards].filter((card) => !card.hidden);
+            const grid = document.querySelector('.hardware-grid');
+            if (grid) grid.classList.toggle('is-filtered', filter !== 'all');
+            const label = document.querySelector('#hardware-result-label');
+            const count = document.querySelector('#hardware-result-count');
+            if (label) label.textContent = button.textContent.trim();
+            if (count) count.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? 'project' : 'projects'}`;
+        });
+    });
+
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
@@ -7,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hamburger.addEventListener('click', () => {
             navMenu.classList.toggle('active');
             hamburger.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
         });
     }
 
@@ -15,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
             navMenu.classList.remove('active');
             if (hamburger) {
                 hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
             }
         });
     });

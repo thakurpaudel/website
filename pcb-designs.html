@@ -1,507 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PCB Designs | Embedded Systems Engineer</title>
-    <link rel="icon" type="image/jpeg" href="Images/thakur.jpeg">
-    <link href="style.css" rel="stylesheet" type="text/css" />
-    <link href="browser-compat.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Production electronics and PCB portfolio by embedded systems engineer Thakur Paudel.">
+<title>Hardware Portfolio | Thakur Paudel</title>
+<link rel="icon" href="Images/thakur.jpeg">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
-<body>
-    <div class="pcb-background"></div>
-
-    <!-- Request Code Modal -->
-    <div id="requestModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2>Request PCB Details</h2>
-            <p>Please fill out the form below to request more information about this PCB design.</p>
-            <form id="requestCodeForm" action="https://formspree.io/f/xnnwpeog" method="POST">
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Your Email" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" id="modalSubject" name="subject" placeholder="Subject" readonly required>
-                </div>
-                <div class="form-group">
-                    <textarea name="message" placeholder="What information do you need?" rows="4" required></textarea>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary cancel-btn">
-                        <i class="fas fa-times"></i> Cancel
-                    </button>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> Send Request
-                    </button>
-                </div>
-            </form>
-            <div id="modalSuccess" style="display: none; text-align: center; color: var(--primary-color);">
-                <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-                <h3>Request Sent!</h3>
-                <p>I'll get back to you shortly.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- PCB Detail Modal -->
-    <div id="pcbDetailModal" class="modal pcb-detail-modal">
-        <div class="pcb-modal-content">
-            <span class="close-modal pcb-close">&times;</span>
-
-            <!-- Modal Header -->
-            <div class="pcb-modal-header">
-                <h2 id="pcbModalTitle">PCB Board Name</h2>
-                <p id="pcbModalSubtitle" class="pcb-modal-subtitle">Brief description</p>
-            </div>
-
-            <!-- Image Gallery -->
-            <div class="pcb-gallery">
-                <div class="pcb-gallery-main">
-                    <button class="gallery-nav gallery-prev"><i class="fas fa-chevron-left"></i></button>
-                    <img id="pcbMainImage" src="" alt="PCB Image" class="pcb-main-image">
-                    <button class="gallery-nav gallery-next"><i class="fas fa-chevron-right"></i></button>
-                    <div class="gallery-counter">
-                        <span id="currentImageIndex">1</span> / <span id="totalImages">1</span>
-                    </div>
-                </div>
-                <div class="pcb-gallery-thumbnails" id="pcbThumbnails">
-                    <!-- Thumbnails will be dynamically added here -->
-                </div>
-            </div>
-
-            <!-- Tabbed Content -->
-            <div class="pcb-modal-tabs">
-                <button class="pcb-tab-btn active" data-tab="overview">
-                    <i class="fas fa-info-circle"></i> Overview
-                </button>
-                <button class="pcb-tab-btn" data-tab="specifications">
-                    <i class="fas fa-cog"></i> Specifications
-                </button>
-                <button class="pcb-tab-btn" data-tab="applications">
-                    <i class="fas fa-lightbulb"></i> Applications
-                </button>
-                <button class="pcb-tab-btn" data-tab="files">
-                    <i class="fas fa-folder"></i> Files
-                </button>
-            </div>
-
-            <!-- Tab Content -->
-            <div class="pcb-modal-body">
-                <!-- Overview Tab -->
-                <div class="pcb-tab-content active" id="tab-overview">
-                    <h3><i class="fas fa-file-alt"></i> Description</h3>
-                    <p id="pcbDescription">Detailed description will appear here...</p>
-
-                    <h3><i class="fas fa-list-check"></i> Key Features</h3>
-                    <ul id="pcbFeatures" class="pcb-features-list">
-                        <!-- Features will be dynamically added -->
-                    </ul>
-                </div>
-
-                <!-- Specifications Tab -->
-                <div class="pcb-tab-content" id="tab-specifications">
-                    <h3><i class="fas fa-microchip"></i> Technical Specifications</h3>
-                    <div class="specs-grid" id="pcbSpecsGrid">
-                        <!-- Specs will be dynamically added -->
-                    </div>
-                </div>
-
-                <!-- Applications Tab -->
-                <div class="pcb-tab-content" id="tab-applications">
-                    <h3><i class="fas fa-rocket"></i> Use Cases & Applications</h3>
-                    <div id="pcbApplications">
-                        <!-- Applications will be dynamically added -->
-                    </div>
-                </div>
-
-                <!-- Files Tab -->
-                <div class="pcb-tab-content" id="tab-files">
-                    <h3><i class="fas fa-download"></i> Design Files & Documentation</h3>
-                    <div class="pcb-files-list" id="pcbFiles">
-                        <!-- Files will be dynamically added -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="pcb-modal-footer">
-                <button class="btn btn-secondary"
-                    onclick="document.getElementById('pcbDetailModal').style.display='none'">
-                    <i class="fas fa-times"></i> Close
-                </button>
-                <button class="btn btn-primary request-code-btn" id="pcbRequestBtn">
-                    <i class="fas fa-envelope"></i> Request Details
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-microchip"></i>
-                <span>Portfolio</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="projects.html" class="nav-link">Projects</a></li>
-                <li><a href="pcb-designs.html" class="nav-link active">PCB Designs</a></li>
-                <li><a href="blogs.html" class="nav-link">Blogs</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-                <li><a href="cv.html" class="nav-link">CV</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <!-- PCB & Hardware Designs Section -->
-    <section id="pcb-designs" class="section">
-        <div class="container">
-            <h2 class="section-title">
-                <i class="fas fa-microchip"></i> PCB & Hardware Designs
-            </h2>
-            <p class="section-subtitle">Custom circuit board designs and hardware prototypes</p>
-
-            <div class="pcb-grid">
-                <!-- PCB Design Template 1 -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-1">
-                    <div class="pcb-image-container">
-                        <img src="Images/P1-VCU-Real-Image.png" alt="PCB Board Design" class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">VCU Board</h3>
-                        <p class="pcb-description">
-                            The central brain of the electric vehicle. It manages driver inputs, controls auxiliary
-                            systems (lights, horn), and communicates with the battery and motor controller to ensure
-                            safe and efficient operation.
-
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-1">
-                                <i class="fab fa-github"></i> <span class="btn-text">GitHub</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-1">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 2 -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-2">
-                    <div class="pcb-image-container">
-                        <img src="Images/Comm-Board-Assembly.png" alt="PCB Board Design" class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">Communication Board</h3>
-                        <p class="pcb-description">
-                            A comprehensive communication module enabling remote connectivity via LTE/4G, Wi-Fi, and
-                            BLE. Features an automotive-grade CAN 2.0 interface for real-time telemetry and vehicle
-                            tracking.
-                        </p>
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-2">
-                                <i class="fab fa-github"></i> <span class="btn-text">GitHub</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-2">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 3 -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-3">
-                    <div class="pcb-image-container">
-                        <img src="Images/P1-Display-Front-Image.png" alt="PCB Board Design">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">Dashboard Unit</h3>
-                        <p class="pcb-description">
-                            High-performance dashboard display driver with ARM core architecture.
-                            Supports high-resolution TFT displays and integrates seamlessly via CAN/SPI.
-                            Features robust 12V power architecture with EMI suppression for automotive environments.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-3">
-                                <i class="fab fa-github"></i> <span class="btn-text">GitHub</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-3">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 4: CMS Board -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-4">
-                    <div class="pcb-image-container">
-                        <img src="Images/CMS-Assembly-Photo.png" alt="CMS Board Design" class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">CMS Board</h3>
-                        <p class="pcb-description">
-                            Advanced Charging Management System with 4G/LTE, WiFi, and Ethernet connectivity.
-                            Features automatic network failover, RFID authentication, and Fan Control.
-                            Designed for 2-wheeler and 4-wheeler EV chargers with robust noise filtering.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-4">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-4">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 5: PMS Board -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-5">
-                    <div class="pcb-image-container">
-                        <img src="Images/PMS-Board-Assembly-Front.png" alt="PMS Board Design"
-                            class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">PMS Board</h3>
-                        <p class="pcb-description">
-                            Intelligent Power Management System converting 85V-220V AC to 12V DC (4A).
-                            Features zero-latency (<10µs) UPS switching with onboard Li-ion battery backup. Ensures
-                                continuous operation for critical embedded systems. </p>
-
-                                <div class="pcb-links">
-                                    <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-5">
-                                        <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                                    </a>
-                                    <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-5">
-                                        <i class="fas fa-info-circle"></i> Board Details
-                                    </a>
-                                </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 8: CM4 Carrier Board -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-8">
-                    <div class="pcb-image-container">
-                        <img src="Images/CM4-Carrier-Board.png" alt="CM4 Carrier Board" class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">CM4 Carrier Board</h3>
-                        <p class="pcb-description">
-                            Custom Raspberry Pi CM4 carrier board designed for high-end display and HMI applications.
-                            Features HDMI output, RTC, CAN bus, and dual 5V regulators with fan control.
-                            Robust 12V input with extensive I/O (USB, GPIO, SD Card).
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-8">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-8">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Industrial & Utility Modules Section -->
-    <section class="section pcb-section utility-section">
-        <div class="container">
-            <h2 class="section-title">Industrial & Utility Modules</h2>
-            <div class="pcb-grid">
-                <!-- PCB Design Template 6: RS-232 to CAN Converter -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-6">
-                    <div class="pcb-image-container">
-                        <img src="Images/RS232-to-CAN-Assembly.png" alt="RS-232 to CAN Converter"
-                            class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">RS-232 to CAN Gateway</h3>
-                        <p class="pcb-description">
-                            Industrial grade protocol converter bridging RS-232 and CAN 2.0B.
-                            Features dual-channel CAN, RF/NRF card reader support, and automotive-grade 12V inputs.
-                            Ideal for secure user authentication systems and industrial automation.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-6">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-6">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 7: 4-Channel CAN Multiplexer -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-7">
-                    <div class="pcb-image-container">
-                        <img src='Images/3-to-1-CAN-Assembly.png' alt="4-Channel CAN Multiplexer"
-                            class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">4-Channel CAN Hub</h3>
-                        <p class="pcb-description">
-                            High-performance CAN Multiplexer using 480MHz RISC-V architecture.
-                            Aggregates 4 isolated CAN buses (GBT, CCS2.0) into a single master bus.
-                            Features advanced error monitoring and high-traffic load handling for fast charging
-                            stations.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-7">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-7">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 9: Remote Monitoring System -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-9">
-                    <div class="pcb-image-container">
-                        <img src="Images/Remote-Assembly-front.png" alt="Remote Monitoring System"
-                            class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">Remote Monitoring System</h3>
-                        <p class="pcb-description">
-                            Unified single-board monitoring for SRT, SMG, and SWP systems.
-                            Measures 1000V DC, 500A AC, and Solar parameters with GSM connectivity.
-                            Features AC surge protection, DC filtering, and real-time telemetry.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-9">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-9">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCB Design Template 10: Secure Wireless Access System -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-10">
-                    <div class="pcb-image-container">
-                        <img src="Images/Key-Fob.png" alt="Secure Wireless Access System"
-                            class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">Secure Wireless Access System</h3>
-                        <p class="pcb-description">
-                            Complete secure access solution comprising a low-power Key Fob (2.0-3.1V) and a Receiver
-                            Unit.
-                            Features 3-button control, secure rolling code transmission, and seamless VCU integration.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-10">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-10">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- PCB Design Template 11: USB PD Adapter -->
-                <div class="pcb-card pcb-clickable" data-pcb-id="pcb-11">
-                    <div class="pcb-image-container">
-                        <img src="Images/USB-to-power-1.png" alt="USB PD Adapter" class="pcb-image privacy-blur">
-                        <div class="pcb-overlay">
-                            <i class="fas fa-search-plus"></i>
-                        </div>
-                    </div>
-                    <div class="pcb-content">
-                        <h3 class="pcb-title">USB PD Adapter</h3>
-                        <p class="pcb-description">
-                            USB Power Delivery trigger and monitoring board. Enables use of USB Type-C PD power supplies
-                            with selectable voltages and high currents for your projects. Features OLED display for
-                            monitoring V, I, P, and E.
-                        </p>
-
-                        <div class="pcb-links">
-                            <a href="#" class="pcb-link pcb-github-btn" data-pcb-id="pcb-11">
-                                <i class="fab fa-github"></i> <span class="btn-text">Designed</span>
-                            </a>
-                            <a href="#" class="pcb-link pcb-details-btn" data-pcb-id="pcb-11">
-                                <i class="fas fa-info-circle"></i> Board Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Embedded Systems Engineer. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="projects.html">Projects</a>
-                <a href="pcb-designs.html">PCB Designs</a>
-                <a href="blogs.html">Blogs</a>
-                <a href="contact.html">Contact</a>
-                <a href="cv.html">CV</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="pcb-modal.js"></script>
+<body class="portfolio-page hardware-page">
+<nav class="navbar">
+<div class="nav-container">
+<a class="logo" href="index.html">
+<span class="logo-mark">TP</span>
+<span>Thakur Paudel</span>
+</a>
+<ul class="nav-menu">
+<li>
+<a href="index.html" class="nav-link">Home</a>
+</li>
+<li>
+<a href="yatri-engineering.html" class="nav-link">Yatri story</a>
+</li>
+<li>
+<a href="projects.html" class="nav-link">Firmware</a>
+</li>
+<li>
+<a href="pcb-designs.html" class="nav-link active">Hardware</a>
+</li>
+<li>
+<a href="blogs.html" class="nav-link">Writing</a>
+</li>
+<li>
+<a href="cv.html" class="nav-link">CV</a>
+</li>
+<li>
+<a href="contact.html" class="nav-cta">Start a project</a>
+</li>
+</ul>
+<button class="hamburger" aria-label="Open navigation" aria-expanded="false">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</button>
+</div>
+</nav>
+<main class="section">
+<div class="container">
+<p class="eyebrow">SCHEMATIC → LAYOUT → BRING-UP</p>
+<h1 class="section-title">Electronics designed<br>for complete systems.</h1>
+<div class="pcb-trace-divider">
+</div>
+<p class="page-intro">Selected professional and independent hardware. Sensitive production details are intentionally obscured; architecture, constraints and engineering decisions can be discussed in an interview.</p>
+<div class="hardware-summary"><div><strong>15</strong><span>complete hardware systems</span></div><div><strong>7</strong><span>documented design families</span></div><div><strong>22</strong><span>development and deployment views</span></div></div>
+<div class="hardware-toolbar" aria-label="Filter hardware projects"><div><span>EXPLORE BY DOMAIN</span><p>Choose a discipline or view the complete portfolio.</p></div><div class="hardware-filters"><button class="active" type="button" data-hardware-filter="all" aria-pressed="true">All systems</button><button type="button" data-hardware-filter="vehicle" aria-pressed="false">Vehicle electronics</button><button type="button" data-hardware-filter="energy" aria-pressed="false">Energy &amp; charging</button><button type="button" data-hardware-filter="tools" aria-pressed="false">Interfaces &amp; tools</button></div></div>
+<div class="hardware-results" aria-live="polite"><span>SHOWING</span><strong id="hardware-result-label">All systems</strong><small id="hardware-result-count">15 projects</small></div>
+<div class="hardware-grid">
+<article class="hardware-card-wide" data-hardware-category="vehicle">
+<img src="Images/P1-VCU-Real-Image.png" alt="Vehicle Control Unit hardware">
+<div>
+<span>AUTOMOTIVE CONTROL</span>
+<h2>Vehicle Control Unit</h2>
+<p>Central vehicle controller designed around robust power, CAN communication, safety inputs, actuator control and production diagnostics.</p>
+<ul>
+<li>Automotive power conditioning</li>
+<li>Distributed CAN architecture</li>
+<li>Firmware and hardware co-design</li>
+</ul>
+<a href="yatri-engineering.html">Read the full case study <i class="fas fa-arrow-right">
+</i>
+</a>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="vehicle">
+<img src="Images/Comm-Board-Assembly.png" alt="Communication board">
+<div>
+<span>CONNECTED VEHICLE</span>
+<h2>Communication Board</h2>
+<p>Vehicle-to-cloud gateway integrating LTE, BLE, GNSS and CAN telemetry.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="vehicle">
+<img src="Images/P1-Display-Front-Image.png" alt="Motorcycle dashboard electronics">
+<div>
+<span>HUMAN–MACHINE INTERFACE</span>
+<h2>Dashboard Unit</h2>
+<p>Embedded rider interface for vehicle state, alerts, connectivity and navigation.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="energy">
+<img src="Images/CMS-Assembly-Photo.png" alt="Charger management system board">
+<div>
+<span>EV INFRASTRUCTURE</span>
+<h2>Charger Management</h2>
+<p>Control and communications electronics for connected AC/DC charging systems.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="energy">
+<img src="Images/PMS-Board-Assembly-Front.png" alt="Power management system board">
+<div>
+<span>POWER ELECTRONICS</span>
+<h2>Power Management</h2>
+<p>Power distribution, protection, measurement and control for multi-source systems.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/CM4-Carrier-Board.png" alt="Raspberry Pi Compute Module carrier board">
+<div>
+<span>EDGE COMPUTING</span>
+<h2>CM4 Carrier Board</h2>
+<p>Custom compute-module carrier with application-specific I/O and power architecture.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/RS232-to-CAN-Assembly.png" alt="RS232 to CAN gateway">
+<div>
+<span>INDUSTRIAL INTERFACE</span>
+<h2>RS-232 to CAN</h2>
+<p>Protocol gateway connecting legacy serial equipment to CAN-based systems.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/3-to-1-CAN-Assembly.png" alt="Multi-channel CAN hub">
+<div>
+<span>VEHICLE NETWORK</span>
+<h2>Four-channel CAN Hub</h2>
+<p>Compact CAN distribution hardware for service, expansion and test workflows.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/Remote-Assembly-front.png" alt="Remote monitoring system">
+<div>
+<span>REMOTE TELEMETRY</span>
+<h2>Monitoring System</h2>
+<p>Field-ready sensing and communication hardware for remote assets.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="vehicle">
+<img src="Images/Key-Fob.png" alt="Wireless key fob electronics">
+<div>
+<span>SECURE ACCESS</span>
+<h2>Wireless Access</h2>
+<p>Compact transmitter/receiver system for authenticated vehicle access.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="energy">
+<img src="Images/USB-to-power-1.png" alt="USB power delivery adapter">
+<div>
+<span>POWER INTERFACE</span>
+<h2>USB PD Adapter</h2>
+<p>Compact USB Type-C power-delivery and regulated-output hardware.</p>
+</div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/Transmitter-PCB-Board.png" alt="Wireless transmitter printed circuit board">
+<div><span>WIRELESS CONTROL</span><h2>Remote Transmitter</h2><p>Compact transmitter electronics designed as one half of a dedicated remote-control system.</p></div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/Receiver-PCB-Board.png" alt="Wireless receiver printed circuit board">
+<div><span>WIRELESS CONTROL</span><h2>Remote Receiver</h2><p>Application-specific receiver and interface board for reliable remote command handling.</p></div>
+</article>
+<article class="hardware-card" data-hardware-category="energy">
+<img src="Images/IMG_6386.jpeg" alt="Instrumented electric vehicle battery pack">
+<div><span>BATTERY SYSTEMS</span><h2>EV Battery Integration</h2><p>Pack-level electrical integration combining high-current paths, sensing, management electronics and validation access.</p></div>
+</article>
+<article class="hardware-card" data-hardware-category="tools">
+<img src="Images/IMG_5761.jpeg" alt="Hardware-in-the-loop vehicle electronics validation bench">
+<div><span>VALIDATION SYSTEMS</span><h2>Vehicle HIL Bench</h2><p>Controller I/O, representative loads and measurement equipment connected for repeatable subsystem validation.</p></div>
+</article>
+</div>
+<section class="design-archive">
+<div class="archive-heading"><p class="eyebrow">DESIGN ARCHIVE / MULTIPLE VIEWS</p><h2>From layout to assembled hardware.</h2><p>Each row groups real development artifacts from the same system, making the engineering progression visible without exposing confidential design files.</p></div>
+<div class="archive-grid">
+<article><header><span>01</span><div><small>AUTOMOTIVE ECU</small><h3>P1 Vehicle Control Unit</h3></div></header><div class="archive-images"><figure><img src="Images/P1-VCU-Schemetic.png" alt="P1 VCU schematic design view"><figcaption>Schematic</figcaption></figure><figure><img src="Images/P1-VCU-3D-View.png" alt="P1 VCU three-dimensional board model"><figcaption>3D review</figcaption></figure><figure><img src="Images/P1-VCU-Board-Assembly.png" alt="Assembled P1 VCU"><figcaption>Assembly</figcaption></figure></div></article>
+<article><header><span>02</span><div><small>CONNECTED VEHICLE</small><h3>Communication Controller</h3></div></header><div class="archive-images"><figure><img src="Images/Comm_3D.png" alt="Communication board 3D model"><figcaption>3D front</figcaption></figure><figure><img src="Images/Comm_Back.png" alt="Communication board back design"><figcaption>3D back</figcaption></figure><figure><img src="Images/Comm-Board-Assembly.png" alt="Assembled communication board"><figcaption>Assembly</figcaption></figure></div></article>
+<article><header><span>03</span><div><small>CHARGING CONTROL</small><h3>Charger Management System</h3></div></header><div class="archive-images"><figure><img src="Images/CMS-3D-Image.png" alt="Charger management board 3D view"><figcaption>3D review</figcaption></figure><figure><img src="Images/CMS-Assembly-Photo.png" alt="Assembled charger management electronics"><figcaption>Assembly</figcaption></figure><figure><img src="Images/CMS-Board-Install-Review.jpg" alt="Charger management installation review"><figcaption>Installation</figcaption></figure></div></article>
+<article><header><span>04</span><div><small>VEHICLE HMI</small><h3>P1 Rider Display</h3></div></header><div class="archive-images"><figure><img src="Images/P1-Display-V1-3D.png" alt="P1 display 3D model"><figcaption>3D design</figcaption></figure><figure><img src="Images/P1-Display-Front-Image.png" alt="P1 display front hardware"><figcaption>Prototype</figcaption></figure><figure><img src="Images/P1-Display-Real-Image.png" alt="P1 display integrated on motorcycle"><figcaption>On vehicle</figcaption></figure></div></article>
+<article><header><span>05</span><div><small>CAN TOOLING</small><h3>CAN Interface Family</h3></div></header><div class="archive-images"><figure><img src="Images/3-to-1-CAN-3D.png" alt="Multi-port CAN 3D model"><figcaption>3D review</figcaption></figure><figure><img src="Images/3-to-1-CAN-Assembly.png" alt="Assembled multi-port CAN interface"><figcaption>Assembly</figcaption></figure><figure><img src="Images/RS232-to-CAN-Assembly.png" alt="Assembled serial to CAN interface"><figcaption>RS-232 gateway</figcaption></figure></div></article>
+<article><header><span>06</span><div><small>REMOTE SYSTEMS</small><h3>Monitoring &amp; Control Hardware</h3></div></header><div class="archive-images"><figure><img src="Images/Remote-Assembly-front.png" alt="Remote system front assembly"><figcaption>Front assembly</figcaption></figure><figure><img src="Images/Remote-Assembly-back.png" alt="Remote system rear assembly"><figcaption>Back assembly</figcaption></figure><figure><img src="Images/Remote-Monitoring-System-Combine.png" alt="Complete remote monitoring system"><figcaption>Complete system</figcaption></figure><figure><img src="Images/Remote-Monitoring-System-Installation.png" alt="Installed remote monitoring system"><figcaption>Deployment</figcaption></figure></div></article>
+<article><header><span>07</span><div><small>POWER &amp; COMPUTE</small><h3>Supporting Electronics</h3></div></header><div class="archive-images"><figure><img src="Images/PMS-Board-Assembly-Front.png" alt="Power management board front"><figcaption>Power management</figcaption></figure><figure><img src="Images/CM4-Carrier-Board.png" alt="Compute Module 4 carrier board"><figcaption>CM4 carrier</figcaption></figure><figure><img src="Images/CM4-Carrier-Board-Back.png" alt="Compute Module 4 carrier board back"><figcaption>Carrier back</figcaption></figure></div></article>
+</div>
+</section>
+<section class="final-cta">
+<p class="eyebrow">DESIGN FILES ARE NOT THE WHOLE STORY</p>
+<h2>Good hardware begins with system decisions.</h2>
+<p>Let’s discuss requirements, interfaces, risk, validation and the trade-offs behind these boards.</p>
+<div class="hero-actions">
+<a href="contact.html" class="btn btn-primary">Talk hardware</a>
+<a href="CV/Thakur-CV.pdf" class="btn btn-secondary" download>Download CV</a>
+</div>
+</section>
+</div>
+</main>
+<footer class="footer">
+<div class="container">
+<p>© 2026 Thakur Paudel</p>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="cv.html">CV</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+</footer>
+<script src="script.js">
+</script>
 </body>
-
 </html>

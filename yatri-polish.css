@@ -1,0 +1,54 @@
+/* Readability and overflow corrections for the Yatri engineering case study. */
+.yatri-page{
+  --navy:#10233f;
+  --yellow:#dff45b;
+  --cream:#f2eee4;
+  --paper:#f7f8fb;
+  --sky:#cfe8f7;
+  --black:#090d14;
+}
+.yatri-page main,.yatri-page section,.yatri-page .container{min-width:0}
+.yatri-page h1,.yatri-page h2,.yatri-page h3,.yatri-page p,.yatri-page li{overflow-wrap:break-word}
+.case-title h1{font-size:clamp(3rem,7vw,7.5rem);line-height:.9;letter-spacing:-.055em}
+.case-meta{row-gap:1.25rem}
+.intro-grid>*,.generation-copy,.energy-head>*,.energy-role>*,.evidence-heading>*{min-width:0}
+.intro-grid{grid-template-columns:minmax(120px,.3fr) minmax(0,1.35fr) minmax(230px,.65fr)}
+.intro-grid h2{font-size:clamp(2.5rem,4.6vw,5.15rem);line-height:1}
+.generation{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);min-height:560px}
+.generation-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,18,.08),rgba(5,10,18,.25));pointer-events:none}
+.generation-image>span{z-index:2;left:clamp(1.25rem,3vw,2.5rem);right:auto;top:auto;bottom:clamp(1.25rem,3vw,2.5rem);display:inline-flex;align-items:center;justify-content:center;min-width:clamp(92px,9vw,132px);padding:.16em .28em .2em;border:1px solid rgba(255,255,255,.5);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(211,224,239,.9));box-shadow:1px 1px 0 #b8c3d2,2px 2px 0 #9caabd,3px 3px 0 #8292a8,4px 4px 0 #687b95,9px 12px 28px rgba(3,8,16,.38);color:#10233f;font-size:0;font-weight:950;line-height:.84;letter-spacing:-.09em;opacity:1;text-shadow:0 1px 0 #fff;transform:perspective(450px) rotateX(5deg) rotateY(-8deg) rotate(-2deg);transform-origin:left bottom;white-space:nowrap;backdrop-filter:blur(8px)}
+.generation-image>span:before{font-size:clamp(3rem,5vw,5.2rem)}
+.generation-p0 .generation-image>span:before{content:"P0"}.generation-p1 .generation-image>span:before{content:"P1"}.generation-p2 .generation-image>span:before{content:"P2"}
+.generation-p1 .generation-image>span{left:auto;right:clamp(1.25rem,3vw,2.5rem);transform:perspective(450px) rotateX(5deg) rotateY(8deg) rotate(2deg);background:linear-gradient(145deg,#fff6e9,#ffd1b9);box-shadow:1px 1px 0 #f0b196,2px 2px 0 #dd9275,3px 3px 0 #c97558,4px 4px 0 #ae5c41,9px 12px 28px rgba(35,12,5,.34)}
+.generation-p2 .generation-image>span{background:linear-gradient(145deg,#e8fbff,#aaddeb);box-shadow:1px 1px 0 #91c8d8,2px 2px 0 #70acbe,3px 3px 0 #5190a4,4px 4px 0 #397487,9px 12px 28px rgba(3,18,25,.36)}
+.generation-copy{padding:clamp(2rem,4vw,4.25rem)}
+.generation-copy h3{font-size:clamp(2rem,3.3vw,3.8rem);line-height:1}
+.generation-copy>p:not(:first-child){font-size:.96rem}
+.generation-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:1.5rem 0;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.3);border-radius:14px;overflow:hidden}.generation-specs>div{padding:.85rem;background:rgba(7,17,31,.13)}.generation-specs strong,.generation-specs span{display:block}.generation-specs strong{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1;letter-spacing:-.035em}.generation-specs span{margin-top:.35rem;font:700 .55rem monospace;letter-spacing:.07em;text-transform:uppercase;opacity:.72}.generation-features{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.25rem}.generation-features span{padding:.38rem .55rem;border:1px solid currentColor;border-radius:99px;font:700 .55rem monospace;opacity:.82}.generation-p2 .generation-specs{background:rgba(16,35,63,.13);border-color:rgba(16,35,63,.2)}.generation-p2 .generation-specs>div{background:rgba(255,255,255,.35)}.source-note a{color:var(--blue);font-weight:750}
+.architecture-title h2,.deep-title h2,.case-result h2{font-size:clamp(2.8rem,5.5vw,6rem);line-height:.94}
+.energy-head{grid-template-columns:minmax(130px,.35fr) minmax(0,1.15fr) minmax(240px,.65fr)}
+.energy-head h2{font-size:clamp(2.6rem,4.6vw,5rem);line-height:.98}
+.energy-role{grid-template-columns:minmax(145px,.3fr) minmax(0,1fr) max-content}
+.evidence-heading h2{font-size:clamp(3rem,6vw,6.6rem);line-height:.9}
+.evidence-grid figcaption{padding:clamp(1.25rem,2.5vw,2rem)}
+@media(max-width:1050px){
+  .intro-grid{grid-template-columns:1fr 2fr}.intro-grid>div{grid-column:2}
+  .generation{grid-template-columns:1fr 1fr}
+  .energy-head{grid-template-columns:1fr 2fr}.energy-head>p:last-child{grid-column:2}
+  .energy-role{grid-template-columns:1fr 2fr}.energy-role a{grid-column:2}
+  .case-title{padding-left:max(1.25rem,4vw);padding-right:max(1.25rem,4vw)}
+}
+@media(max-width:800px){
+  .case-hero{min-height:760px}.case-title{padding-top:8rem;padding-bottom:3rem}.case-title h1{font-size:clamp(3rem,13vw,5.2rem)}
+  .case-meta{display:grid;grid-template-columns:1fr 1fr}
+  .intro-grid,.energy-head,.energy-role{grid-template-columns:1fr}.intro-grid>div,.energy-head>p:last-child,.energy-role a{grid-column:auto}
+  .case-intro,.generation-section,.architecture-section,.deep-dive,.energy-story,.engineering-evidence,.case-result{padding:6rem 1.1rem}
+  .generation{grid-template-columns:1fr;min-height:0}.generation-image{min-height:390px}.generation-image>span{min-width:88px;border-radius:14px}.generation-image>span:before{font-size:3.4rem}
+  .generation-copy{padding:2rem}.generation-copy h3{font-size:clamp(2rem,9vw,3.2rem)}
+  .energy-role{gap:1rem}.evidence-grid figcaption p{font-size:.78rem}
+}
+@media(max-width:480px){
+  .case-title h1{font-size:2.85rem}.case-meta{grid-template-columns:1fr}.generation-image{min-height:310px}
+  .case-intro,.generation-section,.architecture-section,.deep-dive,.energy-story,.engineering-evidence,.case-result{padding-left:.85rem;padding-right:.85rem}
+  .system-node{padding:1.25rem}.evidence-grid figure,.evidence-grid .evidence-wide{min-height:420px}
+}
